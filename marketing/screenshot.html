@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1300" />
+<title>Blocktradelive · Marketing Screenshot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --primary:#3b82f6;
+    --primary-glow:rgba(59,130,246,.35);
+    --navy:#0d1424;
+    --navy2:#111827;
+    --navy3:#1a2436;
+    --border:rgba(255,255,255,.08);
+    --text:rgba(255,255,255,.9);
+    --muted:rgba(255,255,255,.45);
+    --cyan:#06b6d4;
+    --violet:#8b5cf6;
+    --emerald:#10b981;
+    --amber:#f59e0b;
+    --rose:#f43f5e;
+  }
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--navy);
+    width:1300px;
+    min-height:780px;
+    overflow:hidden;
+    position:relative;
+  }
+
+  /* ─── Background glows ─── */
+  .bg-glow{position:absolute;border-radius:9999px;filter:blur(120px);pointer-events:none;}
+  .glow-1{width:680px;height:680px;background:var(--primary-glow);top:-200px;left:-180px;opacity:.55;}
+  .glow-2{width:500px;height:500px;background:rgba(139,92,246,.22);bottom:-180px;right:-100px;}
+  .glow-3{width:350px;height:350px;background:rgba(6,182,212,.15);top:200px;right:400px;}
+
+  /* ─── Grid lines ─── */
+  .grid-bg{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+    background-size:48px 48px;
+  }
+
+  /* ─── Layout ─── */
+  .wrap{position:relative;z-index:10;padding:44px 52px;display:flex;flex-direction:column;gap:36px;}
+
+  /* ─── Topbar ─── */
+  .topbar{display:flex;align-items:center;justify-content:space-between;}
+  .logo{display:flex;align-items:center;gap:10px;}
+  .logo-icon{
+    width:38px;height:38px;border-radius:10px;
+    background:linear-gradient(135deg,var(--primary),var(--cyan));
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;font-weight:900;color:#fff;letter-spacing:-1px;
+  }
+  .logo-name{font-size:20px;font-weight:800;color:#fff;letter-spacing:-.5px;}
+  .logo-name span{color:var(--primary);}
+  .badge-row{display:flex;align-items:center;gap:8px;}
+  .badge{
+    padding:5px 12px;border-radius:999px;font-size:11px;font-weight:700;
+    border:1px solid;letter-spacing:.4px;
+  }
+  .badge-global{color:var(--primary);border-color:rgba(59,130,246,.4);background:rgba(59,130,246,.1);}
+  .badge-live{color:var(--emerald);border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.1);display:flex;align-items:center;gap:5px;}
+  .badge-live::before{content:'';width:6px;height:6px;border-radius:9999px;background:var(--emerald);box-shadow:0 0 6px var(--emerald);}
+
+  /* ─── Hero row ─── */
+  .hero-row{display:grid;grid-template-columns:1fr 520px;gap:40px;align-items:center;}
+
+  /* Left copy */
+  .hero-left{}
+  .hero-kicker{
+    display:inline-flex;align-items:center;gap:7px;
+    padding:6px 14px;border-radius:999px;
+    background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);
+    font-size:12px;font-weight:700;color:var(--primary);margin-bottom:18px;
+  }
+  .hero-h1{font-size:52px;font-weight:900;line-height:1.06;letter-spacing:-2px;color:#fff;margin-bottom:16px;}
+  .hero-h1 .grad{
+    background:linear-gradient(90deg,var(--primary) 0%,var(--cyan) 55%,var(--violet) 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  }
+  .hero-sub{font-size:15px;color:var(--muted);line-height:1.65;max-width:420px;margin-bottom:24px;}
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px;}
+  .pill{
+    display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+    font-size:12px;font-weight:600;color:rgba(255,255,255,.75);
+  }
+  .pill .dot{width:6px;height:6px;border-radius:9999px;}
+  .cta-row{display:flex;gap:12px;align-items:center;}
+  .btn-primary{
+    padding:12px 28px;border-radius:12px;font-size:14px;font-weight:700;
+    background:linear-gradient(135deg,var(--primary),#2563eb);color:#fff;border:none;
+    box-shadow:0 8px 28px rgba(59,130,246,.4);cursor:pointer;
+  }
+  .btn-ghost{
+    padding:12px 24px;border-radius:12px;font-size:14px;font-weight:600;
+    background:rgba(255,255,255,.06);color:rgba(255,255,255,.7);
+    border:1px solid rgba(255,255,255,.12);cursor:pointer;
+  }
+
+  /* Right: dashboard mockup */
+  .dash-mock{
+    background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:20px;
+    overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,.5);
+    backdrop-filter:blur(2px);
+  }
+  .dash-topbar{
+    display:flex;align-items:center;gap:8px;padding:12px 16px;
+    background:rgba(255,255,255,.03);border-bottom:1px solid var(--border);
+  }
+  .dash-dot{width:9px;height:9px;border-radius:9999px;}
+  .dash-title{font-size:11px;font-weight:600;color:var(--muted);margin-left:8px;}
+  .dash-body{padding:16px;}
+
+  /* Stat cards inside mock */
+  .mini-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px;}
+  .mini-stat{
+    background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:12px;
+    padding:12px 14px;
+  }
+  .mini-stat-label{font-size:10px;color:var(--muted);margin-bottom:4px;font-weight:500;}
+  .mini-stat-val{font-size:20px;font-weight:800;color:#fff;}
+  .mini-stat-val.blue{color:var(--primary);}
+  .mini-stat-val.green{color:var(--emerald);}
+  .mini-stat-val.purple{color:var(--violet);}
+  .mini-stat-val.amber{color:var(--amber);}
+
+  /* Order list inside mock */
+  .order-list{display:flex;flex-direction:column;gap:6px;}
+  .order-row{
+    display:flex;align-items:center;gap:10px;
+    background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:10px;
+    padding:10px 12px;
+  }
+  .order-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+  .order-info{flex:1;}
+  .order-name{font-size:11px;font-weight:700;color:#fff;}
+  .order-sub{font-size:10px;color:var(--muted);}
+  .order-status{
+    font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;
+  }
+  .status-done{background:rgba(16,185,129,.15);color:var(--emerald);}
+  .status-proc{background:rgba(59,130,246,.15);color:var(--primary);}
+  .status-pend{background:rgba(245,158,11,.15);color:var(--amber);}
+  .order-price{font-size:11px;font-weight:700;color:#fff;margin-left:6px;}
+
+  /* ─── Stats strip ─── */
+  .stats-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  .stat-card{
+    background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:16px;
+    padding:22px 22px 20px;position:relative;overflow:hidden;
+  }
+  .stat-card::before{
+    content:'';position:absolute;inset:0;opacity:.06;
+    background:radial-gradient(circle at top left,#fff,transparent 70%);
+  }
+  .stat-icon{
+    width:36px;height:36px;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:16px;
+  }
+  .stat-val{font-size:28px;font-weight:900;color:#fff;line-height:1;margin-bottom:4px;letter-spacing:-1px;}
+  .stat-label{font-size:12px;color:var(--muted);font-weight:500;}
+
+  /* ─── Payment strip ─── */
+  .pay-section{display:flex;align-items:center;justify-content:space-between;gap:20px;}
+  .pay-label{font-size:13px;font-weight:600;color:var(--muted);white-space:nowrap;}
+  .pay-methods{display:flex;gap:10px;flex-wrap:wrap;}
+  .pay-chip{
+    display:flex;align-items:center;gap:7px;
+    padding:8px 16px;border-radius:999px;border:1px solid var(--border);
+    background:rgba(255,255,255,.04);font-size:12px;font-weight:700;color:#fff;
+  }
+  .pay-chip .pi{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;}
+
+  /* ─── Bottom footnote ─── */
+  .footnote{display:flex;align-items:center;justify-content:space-between;padding-top:16px;border-top:1px solid var(--border);}
+  .fn-text{font-size:11px;color:rgba(255,255,255,.25);}
+  .fn-url{font-size:13px;font-weight:700;color:var(--primary);letter-spacing:-.3px;}
+
+  /* ─── Floating cards ─── */
+  .float-card{
+    position:absolute;background:rgba(13,20,36,.92);
+    border:1px solid var(--border);border-radius:14px;padding:12px 16px;
+    backdrop-filter:blur(12px);box-shadow:0 16px 40px rgba(0,0,0,.5);
+    z-index:20;
+  }
+</style>
+</head>
+<body>
+
+<!-- Background decor -->
+<div class="bg-glow glow-1"></div>
+<div class="bg-glow glow-2"></div>
+<div class="bg-glow glow-3"></div>
+<div class="grid-bg"></div>
+
+<div class="wrap">
+
+  <!-- ── TOP BAR ── -->
+  <div class="topbar">
+    <div class="logo">
+      <div class="logo-icon">B</div>
+      <div class="logo-name">Blocktrade<span>live</span></div>
+    </div>
+    <div class="badge-row">
+      <div class="badge badge-global">🌍 Worldwide</div>
+      <div class="badge badge-live">Platform Live</div>
+    </div>
+  </div>
+
+  <!-- ── HERO ROW ── -->
+  <div class="hero-row">
+
+    <!-- Copy -->
+    <div class="hero-left">
+      <div class="hero-kicker">
+        ⚡&nbsp; The #1 Global SMM Growth Panel
+      </div>
+      <h1 class="hero-h1">
+        Grow Your<br/>
+        <span class="grad">Social Media</span><br/>
+        Worldwide.
+      </h1>
+      <p class="hero-sub">
+        Buy followers, likes, views &amp; more for Instagram, TikTok, YouTube and beyond.
+        Pay in your local currency. Instant delivery. Trusted globally.
+      </p>
+      <div class="pill-row">
+        <div class="pill"><span class="dot" style="background:#10b981;box-shadow:0 0 6px #10b981"></span>Instant Delivery</div>
+        <div class="pill"><span class="dot" style="background:#3b82f6;box-shadow:0 0 6px #3b82f6"></span>Secure Payments</div>
+        <div class="pill"><span class="dot" style="background:#8b5cf6;box-shadow:0 0 6px #8b5cf6"></span>50+ Currencies</div>
+        <div class="pill"><span class="dot" style="background:#f59e0b;box-shadow:0 0 6px #f59e0b"></span>24/7 Support</div>
+      </div>
+      <div class="cta-row">
+        <div class="btn-primary">Start Now — It's Free →</div>
+        <div class="btn-ghost">Browse Services</div>
+      </div>
+    </div>
+
+    <!-- Dashboard Mockup -->
+    <div class="dash-mock">
+      <div class="dash-topbar">
+        <div class="dash-dot" style="background:#f43f5e"></div>
+        <div class="dash-dot" style="background:#f59e0b"></div>
+        <div class="dash-dot" style="background:#10b981"></div>
+        <span class="dash-title">blocktradelive.io — Dashboard</span>
+      </div>
+      <div class="dash-body">
+        <div class="mini-stats">
+          <div class="mini-stat">
+            <div class="mini-stat-label">Active Orders</div>
+            <div class="mini-stat-val blue">1,248</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Total Spend</div>
+            <div class="mini-stat-val green">$4,820</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Followers Gained</div>
+            <div class="mini-stat-val purple">382K</div>
+          </div>
+          <div class="mini-stat">
+            <div class="mini-stat-label">Completion Rate</div>
+            <div class="mini-stat-val amber">99.4%</div>
+          </div>
+        </div>
+        <div class="order-list">
+          <div class="order-row">
+            <div class="order-icon" style="background:rgba(225,48,108,.15);font-size:16px;">📷</div>
+            <div class="order-info">
+              <div class="order-name">Instagram Followers — Worldwide</div>
+              <div class="order-sub">5,000 units · $12.50</div>
+            </div>
+            <div class="order-status status-done">Completed</div>
+          </div>
+          <div class="order-row">
+            <div class="order-icon" style="background:rgba(0,0,0,.4);font-size:16px;">🎵</div>
+            <div class="order-info">
+              <div class="order-name">TikTok Views — High Quality</div>
+              <div class="order-sub">50,000 units · $8.00</div>
+            </div>
+            <div class="order-status status-proc">Processing</div>
+          </div>
+          <div class="order-row">
+            <div class="order-icon" style="background:rgba(255,0,0,.12);font-size:16px;">▶️</div>
+            <div class="order-info">
+              <div class="order-name">YouTube Watch Hours</div>
+              <div class="order-sub">4,000 hrs · $28.00</div>
+            </div>
+            <div class="order-status status-pend">Pending</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── STATS STRIP ── -->
+  <div class="stats-strip">
+    <div class="stat-card">
+      <div class="stat-icon" style="background:rgba(59,130,246,.15);">👥</div>
+      <div class="stat-val" style="color:var(--primary)">120K+</div>
+      <div class="stat-label">Happy Customers</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:rgba(16,185,129,.15);">✅</div>
+      <div class="stat-val" style="color:var(--emerald)">5M+</div>
+      <div class="stat-label">Orders Delivered</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:rgba(139,92,246,.15);">🌍</div>
+      <div class="stat-val" style="color:var(--violet)">160+</div>
+      <div class="stat-label">Countries Served</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:rgba(245,158,11,.15);">💳</div>
+      <div class="stat-val" style="color:var(--amber)">50+</div>
+      <div class="stat-label">Currencies &amp; Payment Methods</div>
+    </div>
+  </div>
+
+  <!-- ── PAYMENT METHODS STRIP ── -->
+  <div class="pay-section">
+    <div class="pay-label">Pay with any method, anywhere:</div>
+    <div class="pay-methods">
+      <div class="pay-chip">
+        <div class="pi" style="background:rgba(139,92,246,.2);color:var(--violet);">Z</div>
+        Ziina
+      </div>
+      <div class="pay-chip">
+        <div class="pi" style="background:rgba(245,158,11,.2);color:var(--amber);">₿</div>
+        Crypto
+      </div>
+      <div class="pay-chip">
+        <div class="pi" style="background:rgba(59,130,246,.2);color:var(--primary);">B</div>
+        Botim Pay
+      </div>
+      <div class="pay-chip">
+        <div class="pi" style="background:rgba(239,68,68,.2);color:#f87171;">A</div>
+        Airtel Money
+      </div>
+      <div class="pay-chip">
+        <div class="pi" style="background:rgba(234,179,8,.2);color:#fbbf24;">M</div>
+        MTN MoMo
+      </div>
+      <div class="pay-chip">
+        <div class="pi" style="background:rgba(16,185,129,.2);color:var(--emerald);">C</div>
+        Chipper Cash
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FOOTNOTE ── -->
+  <div class="footnote">
+    <div class="fn-text">© 2026 Blocktradelive · The global social media growth platform</div>
+    <div class="fn-url">blocktradelive.io</div>
+  </div>
+
+</div>
+
+</body>
+</html>

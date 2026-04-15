@@ -1,0 +1,55 @@
+{
+  "name": "Order",
+  "type": "object",
+  "properties": {
+    "service_id": {
+      "type": "number"
+    },
+    "service_name": {
+      "type": "string"
+    },
+    "platform": {
+      "type": "string"
+    },
+    "link": {
+      "type": "string"
+    },
+    "quantity": {
+      "type": "number"
+    },
+    "cost_usd": {
+      "type": "number"
+    },
+    "cost_aed": {
+      "type": "number"
+    },
+    "currency_code": {
+      "type": "string"
+    },
+    "payment_method": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "processing",
+        "completed",
+        "cancelled",
+        "refunded"
+      ],
+      "default": "pending"
+    },
+    "transaction_ref": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "service_id",
+    "service_name",
+    "link",
+    "quantity",
+    "cost_aed",
+    "payment_method"
+  ]
+}

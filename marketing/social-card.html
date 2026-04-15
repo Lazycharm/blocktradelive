@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=630"/>
+<title>Blocktradelive · Social Card</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet"/>
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Inter',sans-serif;
+    background:#0d1424;
+    width:630px;height:630px;overflow:hidden;
+    position:relative;
+  }
+  .glow{position:absolute;border-radius:9999px;filter:blur(100px);pointer-events:none;}
+  .g1{width:500px;height:500px;background:rgba(59,130,246,.3);top:-150px;left:-150px;}
+  .g2{width:400px;height:400px;background:rgba(139,92,246,.2);bottom:-150px;right:-100px;}
+  .grid{
+    position:absolute;inset:0;
+    background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);
+    background-size:42px 42px;
+  }
+  .wrap{position:relative;z-index:10;padding:44px 48px;height:100%;display:flex;flex-direction:column;justify-content:space-between;}
+
+  /* Top */
+  .top{display:flex;align-items:center;justify-content:space-between;}
+  .logo{display:flex;align-items:center;gap:9px;}
+  .logo-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#3b82f6,#06b6d4);display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;color:#fff;}
+  .logo-name{font-size:18px;font-weight:800;color:#fff;letter-spacing:-.5px;}
+  .live-dot{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#10b981;}
+  .live-dot::before{content:'';width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981;}
+
+  /* Center hero */
+  .center{}
+  .kicker{
+    display:inline-flex;align-items:center;gap:6px;
+    padding:5px 13px;border-radius:999px;
+    background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);
+    font-size:11px;font-weight:700;color:#3b82f6;margin-bottom:14px;
+  }
+  h1{font-size:44px;font-weight:900;line-height:1.08;letter-spacing:-2px;color:#fff;margin-bottom:12px;}
+  .grad{background:linear-gradient(90deg,#3b82f6,#06b6d4,#8b5cf6);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+  .sub{font-size:14px;color:rgba(255,255,255,.5);line-height:1.6;max-width:380px;margin-bottom:22px;}
+
+  /* Stat pills */
+  .stat-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;}
+  .stat-pill{
+    padding:8px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.08);
+    background:rgba(255,255,255,.05);
+    display:flex;flex-direction:column;align-items:center;
+  }
+  .sp-val{font-size:18px;font-weight:900;letter-spacing:-.5px;}
+  .sp-label{font-size:10px;color:rgba(255,255,255,.45);font-weight:500;}
+
+  /* Payment row */
+  .pay-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .pay-tag{
+    padding:5px 12px;border-radius:999px;font-size:11px;font-weight:700;
+    border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:rgba(255,255,255,.8);
+  }
+  .pay-label{font-size:11px;color:rgba(255,255,255,.35);font-weight:500;}
+
+  /* Bottom */
+  .bottom{display:flex;align-items:center;justify-content:space-between;}
+  .url{font-size:14px;font-weight:700;color:#3b82f6;letter-spacing:-.3px;}
+  .tagline{font-size:11px;color:rgba(255,255,255,.25);}
+</style>
+</head>
+<body>
+<div class="glow g1"></div>
+<div class="glow g2"></div>
+<div class="grid"></div>
+
+<div class="wrap">
+  <div class="top">
+    <div class="logo">
+      <div class="logo-icon">B</div>
+      <div class="logo-name">Blocktradelive</div>
+    </div>
+    <div class="live-dot">Live</div>
+  </div>
+
+  <div class="center">
+    <div class="kicker">⚡ #1 Global SMM Panel</div>
+    <h1>Grow Your<br/><span class="grad">Social Media</span><br/>Instantly.</h1>
+    <p class="sub">Followers, likes, views &amp; more for every platform. Pay in your local currency — Crypto, Ziina, MTN MoMo, Airtel, Chipper &amp; more.</p>
+
+    <div class="stat-row">
+      <div class="stat-pill">
+        <span class="sp-val" style="color:#3b82f6">120K+</span>
+        <span class="sp-label">Customers</span>
+      </div>
+      <div class="stat-pill">
+        <span class="sp-val" style="color:#10b981">5M+</span>
+        <span class="sp-label">Orders</span>
+      </div>
+      <div class="stat-pill">
+        <span class="sp-val" style="color:#8b5cf6">160+</span>
+        <span class="sp-label">Countries</span>
+      </div>
+      <div class="stat-pill">
+        <span class="sp-val" style="color:#f59e0b">99.4%</span>
+        <span class="sp-label">Completion</span>
+      </div>
+    </div>
+
+    <div class="pay-row">
+      <span class="pay-label">Pay with:</span>
+      <span class="pay-tag">Ziina</span>
+      <span class="pay-tag">Crypto</span>
+      <span class="pay-tag">Botim</span>
+      <span class="pay-tag">Airtel</span>
+      <span class="pay-tag">MTN MoMo</span>
+      <span class="pay-tag">Chipper</span>
+    </div>
+  </div>
+
+  <div class="bottom">
+    <div class="url">blocktradelive.io</div>
+    <div class="tagline">The global social media growth platform</div>
+  </div>
+</div>
+</body>
+</html>
