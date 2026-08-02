@@ -3,29 +3,30 @@
 // after they've manually verified a payment (this app's payment methods are
 // all manual handoffs - WhatsApp/Ziina/crypto/mobile money - same pattern
 // as CashLink/SoftPoint, no automated payment gateway here).
+//
+// Vercel Serverless Function (Node.js runtime) - files under /api are
+// auto-detected, no config needed. Was originally written for Netlify
+// Functions; converted 2026-08-02 once it turned out this project deploys
+// on Vercel, not Netlify (the README/netlify.toml were stale).
 
 const SMM_API_URL = "https://5smm.com/api/v2";
 
-export const handler = async (event) => {
-  if (event.httpMethod !== "POST") {
-    return { statusCode: 405, body: JSON.stringify({ error: "Method not allowed" }) };
+export default async function handler(req, res) {
+  if (req.method !== "POST") {
+    res.status(405).json({ error: "Method not allowed" });
+    return;
   }
 
   const apiKey = process.env.SMM_API_KEY;
   if (!apiKey) {
-    return { statusCode: 500, body: JSON.stringify({ error: "SMM_API_KEY is not configured" }) };
+    res.status(500).json({ error: "SMM_API_KEY is not configured" });
+    return;
   }
 
-  let payload;
-  try {
-    payload = JSON.parse(event.body || "{}");
-  } catch {
-    return { statusCode: 400, body: JSON.stringify({ error: "Invalid JSON body" }) };
-  }
-
-  const { service, link, quantity } = payload;
+  const { service, link, quantity } = req.body || {};
   if (!service || !link || !quantity) {
-    return { statusCode: 400, body: JSON.stringify({ error: "Missing service, link, or quantity" }) };
+    res.status(400).json({ error: "Missing service, link, or quantity" });
+    return;
   }
 
   const params = new URLSearchParams({
@@ -45,14 +46,16 @@ export const handler = async (event) => {
     const data = await resp.json();
 
     if (data.error) {
-      return { statusCode: 502, body: JSON.stringify({ error: data.error }) };
+      res.status(502).json({ error: data.error });
+      return;
     }
     if (!data.order) {
-      return { statusCode: 502, body: JSON.stringify({ error: "Unexpected response from provider", raw: data }) };
+      res.status(502).json({ error: "Unexpected response from provider", raw: data });
+      return;
     }
 
-    return { statusCode: 200, body: JSON.stringify({ smm_order_id: String(data.order) }) };
+    res.status(200).json({ smm_order_id: String(data.order) });
   } catch (err) {
-    return { statusCode: 502, body: JSON.stringify({ error: err.message }) };
+    res.status(502).json({ error: err.message });
   }
-};
+}

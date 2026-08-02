@@ -89,7 +89,7 @@ export async function updateOrderStatus(orderId, newStatus) {
 // records the result. On failure, the order stays in its current status
 // with the error recorded, rather than silently flipping to "processing".
 export async function approveAndFulfillOrder(order) {
-  const resp = await fetch("/.netlify/functions/smm-add-order", {
+  const resp = await fetch("/api/smm-add-order", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -139,7 +139,7 @@ export async function approveAndFulfillOrder(order) {
 export async function syncOrderStatus(order) {
   if (!order.smm_order_id) throw new Error("Order has not been fulfilled yet");
 
-  const resp = await fetch("/.netlify/functions/smm-order-status", {
+  const resp = await fetch("/api/smm-order-status", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ smm_order_id: order.smm_order_id }),
