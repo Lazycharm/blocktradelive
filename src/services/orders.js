@@ -81,3 +81,78 @@ export async function updateOrderStatus(orderId, newStatus) {
   writeLocalOrders(updated);
   return updated.find((o) => o.id === orderId);
 }
+
+// Real fulfillment: an admin calls this after manually verifying payment
+// (this app has no automated payment gateway - same manual-handoff pattern
+// as CashLink/SoftPoint). Places the real order with the SMM provider via
+// a server-side function (the API key can't live in the browser), then
+// records the result. On failure, the order stays in its current status
+// with the error recorded, rather than silently flipping to "processing".
+export async function approveAndFulfillOrder(order) {
+  const resp = await fetch("/.netlify/functions/smm-add-order", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      service: order.service_id,
+      link: order.link,
+      quantity: order.quantity,
+    }),
+  });
+  const result = await resp.json();
+
+  if (!resp.ok || result.error) {
+    const errorMsg = result.error || `Fulfillment request failed (${resp.status})`;
+    if (isSupabaseConfigured && supabase) {
+      await supabase.from("orders").update({ fulfillment_error: errorMsg }).eq("id", order.id);
+    }
+    throw new Error(errorMsg);
+  }
+
+  if (isSupabaseConfigured && supabase) {
+    const { data, error } = await supabase
+      .from("orders")
+      .update({
+        status: "processing",
+        smm_order_id: result.smm_order_id,
+        fulfillment_error: null,
+        approved_at: new Date().toISOString(),
+      })
+      .eq("id", order.id)
+      .select()
+      .single();
+    if (error) throw error;
+    return data;
+  }
+
+  const orders = readLocalOrders();
+  const updated = orders.map((o) =>
+    o.id === order.id
+      ? { ...o, status: "processing", smm_order_id: result.smm_order_id, fulfillment_error: null, approved_at: new Date().toISOString() }
+      : o
+  );
+  writeLocalOrders(updated);
+  return updated.find((o) => o.id === order.id);
+}
+
+// Pulls real status from the SMM provider for an already-placed order and
+// maps it onto this app's status vocabulary.
+export async function syncOrderStatus(order) {
+  if (!order.smm_order_id) throw new Error("Order has not been fulfilled yet");
+
+  const resp = await fetch("/.netlify/functions/smm-order-status", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ smm_order_id: order.smm_order_id }),
+  });
+  const result = await resp.json();
+  if (!resp.ok || result.error) {
+    throw new Error(result.error || `Status check failed (${resp.status})`);
+  }
+
+  const providerStatus = String(result.status || "").toLowerCase();
+  const mapped = providerStatus === "completed" ? "completed"
+    : providerStatus === "canceled" || providerStatus === "cancelled" ? "cancelled"
+    : "processing";
+
+  return updateOrderStatus(order.id, mapped);
+}

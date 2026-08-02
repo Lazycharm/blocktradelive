@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { Search, Clock, CheckCircle2, Loader2, XCircle, RotateCcw, RefreshCw } from "lucide-react";
+import { Search, Clock, CheckCircle2, Loader2, XCircle, RotateCcw, RefreshCw, Zap } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/AuthContext";
 import { getSavedCurrency, formatPrice } from "../lib/currency";
-import { listOrders } from "@/services/orders";
+import { listOrders, approveAndFulfillOrder, syncOrderStatus } from "@/services/orders";
 
 const statusConfig = {
   pending: { icon: Clock, color: "text-amber-600 bg-amber-50", label: "Pending" },
@@ -23,6 +23,9 @@ export default function Orders() {
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [currency, setCurrency] = useState(() => getSavedCurrency());
+  const [actioningId, setActioningId] = useState(null);
+  const [actionError, setActionError] = useState({});
+  const isAdmin = user?.role === "admin";
 
   useEffect(() => {
     const handler = (e) => setCurrency(e.detail);
@@ -47,6 +50,32 @@ export default function Orders() {
   useEffect(() => {
     fetchOrders();
   }, [user?.id, user?.role]);
+
+  const handleApprove = async (order) => {
+    setActioningId(order.id);
+    setActionError((prev) => ({ ...prev, [order.id]: null }));
+    try {
+      await approveAndFulfillOrder(order);
+      await fetchOrders();
+    } catch (err) {
+      setActionError((prev) => ({ ...prev, [order.id]: err.message }));
+    } finally {
+      setActioningId(null);
+    }
+  };
+
+  const handleSync = async (order) => {
+    setActioningId(order.id);
+    setActionError((prev) => ({ ...prev, [order.id]: null }));
+    try {
+      await syncOrderStatus(order);
+      await fetchOrders();
+    } catch (err) {
+      setActionError((prev) => ({ ...prev, [order.id]: err.message }));
+    } finally {
+      setActioningId(null);
+    }
+  };
 
   const filtered = orders.filter((o) => {
     const matchStatus = statusFilter === "all" || o.status === statusFilter;
@@ -125,11 +154,40 @@ export default function Orders() {
                     </div>
                     <p className="text-sm font-medium text-foreground truncate">{order.service_name}</p>
                     <p className="text-xs text-muted-foreground mt-0.5 truncate">{order.link}</p>
+                    {order.smm_order_id && (
+                      <p className="text-xs text-muted-foreground mt-0.5">Provider order #{order.smm_order_id}</p>
+                    )}
+                    {actionError[order.id] && (
+                      <p className="text-xs text-destructive mt-1">{actionError[order.id]}</p>
+                    )}
                   </div>
                   <div className="text-right shrink-0">
                     <div className="text-sm font-bold text-foreground">{formatPrice(order.cost_aed, currency)}</div>
                     <div className="text-xs text-muted-foreground">{parseInt(order.quantity || 0).toLocaleString()} units</div>
-                    <div className="text-xs text-muted-foreground capitalize">{order.payment_method}</div>
+                    <div className="text-xs text-muted-foreground capitalize mb-2">{order.payment_method}</div>
+                    {isAdmin && order.status === "pending" && (
+                      <Button
+                        size="sm"
+                        className="h-7 text-xs gap-1"
+                        disabled={actioningId === order.id}
+                        onClick={() => handleApprove(order)}
+                      >
+                        {actioningId === order.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <Zap className="w-3 h-3" />}
+                        Approve & Fulfill
+                      </Button>
+                    )}
+                    {isAdmin && order.status === "processing" && order.smm_order_id && (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="h-7 text-xs gap-1"
+                        disabled={actioningId === order.id}
+                        onClick={() => handleSync(order)}
+                      >
+                        {actioningId === order.id ? <Loader2 className="w-3 h-3 animate-spin" /> : <RefreshCw className="w-3 h-3" />}
+                        Sync Status
+                      </Button>
+                    )}
                   </div>
                 </div>
               );
