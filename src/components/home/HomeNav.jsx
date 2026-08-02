@@ -53,7 +53,12 @@ export default function HomeNav() {
             </Link>
           </div>
 
-          <button onClick={() => setOpen(!open)} className="md:hidden text-white">
+          <button
+            onClick={() => setOpen(!open)}
+            className="md:hidden text-white"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            aria-expanded={open}
+          >
             {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>

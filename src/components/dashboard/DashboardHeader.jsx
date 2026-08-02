@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 export default function DashboardHeader({ onMenuClick, user }) {
   return (
     <header className="h-16 bg-card border-b border-border flex items-center justify-between px-4 lg:px-6 shrink-0">
-      <button onClick={onMenuClick} className="lg:hidden p-2 -ml-2 rounded-lg hover:bg-secondary">
+      <button onClick={onMenuClick} className="lg:hidden p-2 -ml-2 rounded-lg hover:bg-secondary" aria-label="Open menu">
         <Menu className="w-5 h-5 text-muted-foreground" />
       </button>
       
@@ -21,7 +21,7 @@ export default function DashboardHeader({ onMenuClick, user }) {
           <span className="text-xs text-primary/60">Balance</span>
         </div>
         <CurrencySelector />
-        <Button variant="ghost" size="icon" className="relative">
+        <Button variant="ghost" size="icon" className="relative" aria-label="Notifications">
           <Bell className="w-4.5 h-4.5 text-muted-foreground" />
         </Button>
         <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-xs font-bold text-primary">
